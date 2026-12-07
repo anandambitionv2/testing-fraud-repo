@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-fraud-deployment
+  labels:
+    app: test-fraud
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-fraud
+  template:
+    metadata:
+      labels:
+        app: test-fraud
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          
